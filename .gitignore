@@ -1,0 +1,14 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Extracted raw video frames & large reference video (keep canonical reference/screens/ and docs/)
+reference/frames_1fps/
+reference/frames_scene/
+reference/frames_rapid/
+*.mp4
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.log

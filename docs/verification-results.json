@@ -1,0 +1,307 @@
+{
+  "passed": true,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "results": [
+    {
+      "screen": "01_login.png",
+      "reference": "01_login.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 52.27
+      }
+    },
+    {
+      "screen": "02_home_outlet.png",
+      "reference": "02_home_outlet.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 15.8
+      }
+    },
+    {
+      "screen": "02b_home_stock_menu.png",
+      "reference": "02b_home_stock_menu.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 17.37
+      }
+    },
+    {
+      "screen": "03_icdc_empty_error.png",
+      "reference": "03_icdc_empty_error.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 17.41
+      }
+    },
+    {
+      "screen": "03b_icdc_populated.png",
+      "reference": "03b_icdc_populated.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 14.79
+      }
+    },
+    {
+      "screen": "03c_icdc_confirm_modal.png",
+      "reference": "03c_icdc_confirm_modal.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 113.85
+      }
+    },
+    {
+      "screen": "03d_icdc_success_modal.png",
+      "reference": "03d_icdc_success_modal.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 31.56
+      }
+    },
+    {
+      "screen": "04_sale_menu.png",
+      "reference": "04_sale_menu.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 18.14
+      }
+    },
+    {
+      "screen": "04b_sale_store_modal.png",
+      "reference": "04b_sale_store_modal.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 36.56
+      }
+    },
+    {
+      "screen": "04c_sale_entry.png",
+      "reference": "04c_sale_entry.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 14
+      }
+    },
+    {
+      "screen": "04d_sale_entry_edited.png",
+      "reference": "04d_sale_entry_edited.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 15.95
+      }
+    },
+    {
+      "screen": "04e_sale_save_confirm.png",
+      "reference": "04e_sale_save_confirm.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 30.69
+      }
+    },
+    {
+      "screen": "04f_sale_close_confirm.png",
+      "reference": "04f_sale_close_confirm.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 32.08
+      }
+    },
+    {
+      "screen": "05b_closing_step1_preview.png",
+      "reference": "05b_closing_step1_preview.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 56.37
+      }
+    },
+    {
+      "screen": "05c_closing_step2_other_income.png",
+      "reference": "05c_closing_step2_other_income.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 69.47
+      }
+    },
+    {
+      "screen": "05d_closing_step3_expenses.png",
+      "reference": "05d_closing_step3_expenses.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 69.45
+      }
+    },
+    {
+      "screen": "05e_closing_step3_added.png",
+      "reference": "05e_closing_step3_added.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 65.89
+      }
+    },
+    {
+      "screen": "05f_closing_step4_short.png",
+      "reference": "05f_closing_step4_short.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 34.97
+      }
+    },
+    {
+      "screen": "05g_closing_step4_excess.png",
+      "reference": "05g_closing_step4_excess.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 33.97
+      }
+    },
+    {
+      "screen": "06a_sale_sheet_top.png",
+      "reference": "06a_sale_sheet_top.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 58.54
+      }
+    },
+    {
+      "screen": "06b_sale_sheet_summary.png",
+      "reference": "06b_sale_sheet_summary.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 52.17
+      }
+    },
+    {
+      "screen": "11a_reports_dropdown.png",
+      "reference": "11a_reports_dropdown.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 53.47
+      }
+    },
+    {
+      "screen": "07a_excise_sheet_top.png",
+      "reference": "07a_excise_sheet_top.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 79.43
+      }
+    },
+    {
+      "screen": "09a_syndicate_home.png",
+      "reference": "09a_syndicate_home.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 22.34
+      }
+    },
+    {
+      "screen": "10c_stock_transfer_added.png",
+      "reference": "10c_stock_transfer_added.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 12.99
+      }
+    },
+    {
+      "screen": "11b_multi_sale_report.png",
+      "reference": "11b_multi_sale_report.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 21.12
+      }
+    },
+    {
+      "screen": "12_indent_estimate.png",
+      "reference": "12_indent_estimate.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 27.86
+      }
+    },
+    {
+      "screen": "13_profit_loss.png",
+      "reference": "13_profit_loss.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 19.64
+      }
+    },
+    {
+      "screen": "14_legacy_dashboard.png",
+      "reference": "14_legacy_dashboard.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 37.06
+      }
+    },
+    {
+      "screen": "16a_mobile_home.png",
+      "reference": "16_mobile_screens.png",
+      "stats": {
+        "refSize": "1280x720",
+        "implSize": "1280x720",
+        "meanChannelDelta": 57.77
+      }
+    },
+    {
+      "screen": "16b_mobile_sale_report.png",
+      "reference": "-",
+      "stats": null
+    },
+    {
+      "screen": "16c_mobile_discount.png",
+      "reference": "-",
+      "stats": null
+    },
+    {
+      "viewport": "1440x900",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "1280x800",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "1024x768",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "820x1180",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "390x844",
+      "horizontalOverflow": false
+    }
+  ]
+}

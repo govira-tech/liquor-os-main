@@ -1,0 +1,26 @@
+@media print {
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+  }
+
+  .no-print,
+  .lc-header,
+  .lc-page-pill-row,
+  .lc-report-toolbar {
+    display: none !important;
+  }
+
+  .lc-print-viewer {
+    background: #ffffff !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .lc-print-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    page-break-after: always;
+  }
+}

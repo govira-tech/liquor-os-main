@@ -1,0 +1,59 @@
+:root {
+  /* Core Palette sampled from LiquorCounter.mp4 */
+  --lc-bg-page: #fdfdfd;
+  --lc-bg-surface: #ffffff;
+  --lc-bg-muted: #f4f5f7;
+  --lc-bg-viewer: #525659;
+
+  /* Top Header Gradient */
+  --lc-header-gradient: linear-gradient(135deg, #c7e6fb 0%, #e7f4fd 48%, #d2eaf9 100%);
+  --lc-header-dark: #1d2d43;
+  --lc-mobile-header: #071936;
+
+  /* Primary Navy & Blues */
+  --lc-navy: #003466;
+  --lc-navy-hover: #00264d;
+  --lc-navy-table: #003267;
+  --lc-pill-blue: #065b92;
+  --lc-royal-blue: #065bd9;
+  --lc-dialog-blue: #2346b8;
+  --lc-wizard-blue: #0066ff;
+  --lc-wizard-step: #263c94;
+  --lc-wizard-th: #0066aa;
+  --lc-chip-blue: #06588c;
+  --lc-subrow-blue: #0368a8;
+  --lc-selected-bg: #b4d8f2;
+  --lc-selected-cell: #98b9e4;
+  --lc-brand-blue: #0662af;
+
+  /* KPI Cards */
+  --lc-kpi-green: #00956a;
+  --lc-kpi-orange: #fc7200;
+  --lc-kpi-blue: #039ce0;
+  --lc-kpi-red: #fe4d4d;
+
+  /* Semantic / Validation */
+  --lc-danger-red: #ee2b24;
+  --lc-error-bg: #f8d7da;
+  --lc-error-text: #842029;
+  --lc-error-border: #f5c2c7;
+  --lc-success-green: #2c8a47;
+  --lc-warning-coral: #d9534f;
+
+  /* Borders & Text */
+  --lc-text-primary: #212529;
+  --lc-text-secondary: #495057;
+  --lc-text-muted: #6c757d;
+  --lc-border: #ced4da;
+  --lc-border-dark: #8c959f;
+  --lc-row-stripe: #f5f6f8;
+
+  /* Elevation */
+  --lc-shadow-header: 0 2px 6px rgba(0, 0, 0, 0.14);
+  --lc-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.16);
+  --lc-shadow-dropdown: 0 4px 14px rgba(0, 0, 0, 0.18);
+  --lc-shadow-modal: 0 10px 28px rgba(0, 0, 0, 0.35);
+
+  /* Typography */
+  --lc-font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
