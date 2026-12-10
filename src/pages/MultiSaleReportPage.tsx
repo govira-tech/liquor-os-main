@@ -6,8 +6,8 @@ import { formatIN } from '../utils/format';
 
 export const MultiSaleReportPage: React.FC = () => {
   const { setLoadingText } = useStore();
-  const [startDate, setStartDate] = useState('2025-02-01');
-  const [endDate, setEndDate] = useState('2025-02-18');
+  const [startDate, setStartDate] = useState('2026-02-01');
+  const [endDate, setEndDate] = useState('2026-02-18');
   const [selectedStoreIds, setSelectedStoreIds] = useState<string[]>(SYNDICATE_STORES.map((s) => s.id));
   const [category, setCategory] = useState('COMPANY WISE');
   const [storeDropdownOpen, setStoreDropdownOpen] = useState(false);

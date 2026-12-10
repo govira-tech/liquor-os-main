@@ -10,13 +10,13 @@ export function formatIN(val: number, decimals = 0): string {
 }
 
 /**
- * Formats YYYY-MM-DD into DD-MMM-YYYY (e.g. 15-Feb-2025).
+ * Formats YYYY-MM-DD into DD-MMM-YYYY (e.g. 15-Nov-2026).
  */
 export function formatDateDDMMMYYYY(iso: string): string {
   if (!iso) return '';
   const parts = iso.split('-');
   if (parts.length !== 3) return iso;
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const months = ['Jan', 'Nov', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const y = parts[0];
   const mIdx = parseInt(parts[1], 10) - 1;
   const d = parts[2];
@@ -24,7 +24,7 @@ export function formatDateDDMMMYYYY(iso: string): string {
 }
 
 /**
- * Formats YYYY-MM-DD into DD-MMM-YY (e.g. 15-Feb-25).
+ * Formats YYYY-MM-DD into DD-MMM-YY (e.g. 15-Nov-25).
  */
 export function formatDateShort(iso: string): string {
   const full = formatDateDDMMMYYYY(iso);

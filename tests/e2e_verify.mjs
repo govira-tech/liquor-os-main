@@ -146,14 +146,14 @@ async function run() {
     // Load sample ICDC & Process
     await page.click('button:has-text("Load Sample ICDC PDF")');
     await page.click('button:has-text("PROCESS")');
-    await page.waitForSelector('text=Sheet Date : 15-Feb-2025');
+    await page.waitForSelector('text=Sheet Date : 15-Nov-2026');
     assert.equal(await page.inputValue('input[aria-label="ICDC No"]'), 'ICDC08425046134833');
     await page.waitForSelector('text=3,34,883.49');
     await snap('03b_icdc_populated.png', '03b_icdc_populated.png');
 
     // Submit ICDC -> Confirm -> Success
     await page.click('button:has-text("SUBMIT")');
-    await page.waitForSelector('text=Are you sure you want to submit 15-Feb-2025 invoice');
+    await page.waitForSelector('text=Are you sure you want to submit 15-Nov-2026 invoice');
     await snap('03c_icdc_confirm_modal.png', '03c_icdc_confirm_modal.png');
     await page.click('button:has-text("YES")');
     await page.waitForSelector('text=Invoice submitted Successfully');
@@ -193,14 +193,14 @@ async function run() {
 
     // Save Sale
     await page.click('button:has-text("SAVE SALE")');
-    await page.waitForSelector('text=Are you sure you want to Save Sale on 15-Feb-2025?');
+    await page.waitForSelector('text=Are you sure you want to Save Sale on 15-Nov-2026?');
     await snap('04e_sale_save_confirm.png', '04e_sale_save_confirm.png');
     await page.click('button:has-text("YES")');
     await page.waitForSelector('text=Sale Added Successfully');
 
     // Close Counter -> 4-Stage Wizard
     await page.click('button:has-text("CLOSE COUNTER")');
-    await page.waitForSelector('text=Are you sure you want to Close Counter 15-Feb-2025?');
+    await page.waitForSelector('text=Are you sure you want to Close Counter 15-Nov-2026?');
     await snap('04f_sale_close_confirm.png', '04f_sale_close_confirm.png');
     await page.click('button:has-text("YES")');
     await page.waitForSelector('text=Total Liquor Sale : 18000');
@@ -237,7 +237,7 @@ async function run() {
     await page.click('.lc-wizard-modal button:has-text("SUBMIT")');
 
     // 4. Sale Sheet & Excise Report
-    await page.waitForSelector('text=JALSA WINES,RAJAHMUNDRY');
+    await page.waitForSelector('text=Janapriya Wines,RAJAHMUNDRY');
     await page.evaluate(() => document.querySelector('.lc-snackbar-btn')?.click());
     await snap('06a_sale_sheet_top.png', '06a_sale_sheet_top.png');
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));

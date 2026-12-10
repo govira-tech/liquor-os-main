@@ -8,9 +8,9 @@ import {
 export const OUTLET_STORE: StoreInfo = {
   id: '24084EG13',
   code: '24084EG13',
-  name: 'JALSA WINES',
+  name: 'Janapriya Wines',
   city: 'RAJAHMUNDRY',
-  label: 'JALSA WINES - 24084EG13',
+  label: 'Janapriya Wines - 24084EG13',
 };
 
 export const SYNDICATE_STORES: StoreInfo[] = [
@@ -30,12 +30,12 @@ export const INITIAL_KPI = {
   shorts: 0,
 };
 
-export const SAMPLE_ICDC_FILENAME = 'ICDC - 24084EG13_15-02-25_Jalsa wines.pdf';
+export const SAMPLE_ICDC_FILENAME = 'ICDC - 24084EG13_15-02-25_Janapriya Wines.pdf';
 
 export const SAMPLE_ICDC_BATCH = {
   storeId: '24084EG13',
-  storeName: 'JALSA WINES - 24084EG13',
-  invoiceDate: '2025-02-15',
+  storeName: 'Janapriya Wines - 24084EG13',
+  invoiceDate: '2026-02-15',
   icdcNo: 'ICDC08425046134833',
   challanRef: '80209055472024',
   challanAmount: 334720,
@@ -262,15 +262,15 @@ export const MOBILE_DISCOUNT_ITEMS = [
 ];
 
 export const SYNDICATE_DAILY_SERIES = [
-  { date: '09-Feb-25', 'Ambica Wines': 0, 'S V Wines': 235000, 'Bhavani Wines': 220000, 'SV WINES': 358000, 'S V wines': 195000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 315000 },
-  { date: '10-Feb-25', 'Ambica Wines': 0, 'S V Wines': 185000, 'Bhavani Wines': 220000, 'SV WINES': 295000, 'S V wines': 132000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 245000 },
-  { date: '11-Feb-25', 'Ambica Wines': 0, 'S V Wines': 228000, 'Bhavani Wines': 202000, 'SV WINES': 232000, 'S V wines': 148000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 382000 },
-  { date: '12-Feb-25', 'Ambica Wines': 0, 'S V Wines': 224000, 'Bhavani Wines': 186000, 'SV WINES': 242000, 'S V wines': 175000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 248000 },
-  { date: '13-Feb-25', 'Ambica Wines': 0, 'S V Wines': 222000, 'Bhavani Wines': 168000, 'SV WINES': 278000, 'S V wines': 134000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 208000 },
-  { date: '14-Feb-25', 'Ambica Wines': 0, 'S V Wines': 208000, 'Bhavani Wines': 201000, 'SV WINES': 235000, 'S V wines': 212000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 234000 },
-  { date: '15-Feb-25', 'Ambica Wines': 0, 'S V Wines': 200000, 'Bhavani Wines': 228000, 'SV WINES': 225000, 'S V wines': 152000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 229000 },
-  { date: '16-Feb-25', 'Ambica Wines': 0, 'S V Wines': 270000, 'Bhavani Wines': 254000, 'SV WINES': 322000, 'S V wines': 260000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 246000 },
-  { date: '17-Feb-25', 'Ambica Wines': 0, 'S V Wines': 0, 'Bhavani Wines': 0, 'SV WINES': 0, 'S V wines': 0, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 224000 },
-  { date: '18-Feb-25', 'Ambica Wines': 0, 'S V Wines': 0, 'Bhavani Wines': 0, 'SV WINES': 0, 'S V wines': 0, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 0 },
-  { date: '08-Feb-25', 'Ambica Wines': 0, 'S V Wines': 232000, 'Bhavani Wines': 214000, 'SV WINES': 298000, 'S V wines': 130000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 241000 },
+  { date: '09-Nov-25', 'Ambica Wines': 0, 'S V Wines': 235000, 'Bhavani Wines': 220000, 'SV WINES': 358000, 'S V wines': 195000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 315000 },
+  { date: '10-Nov-25', 'Ambica Wines': 0, 'S V Wines': 185000, 'Bhavani Wines': 220000, 'SV WINES': 295000, 'S V wines': 132000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 245000 },
+  { date: '11-Nov-25', 'Ambica Wines': 0, 'S V Wines': 228000, 'Bhavani Wines': 202000, 'SV WINES': 232000, 'S V wines': 148000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 382000 },
+  { date: '12-Nov-25', 'Ambica Wines': 0, 'S V Wines': 224000, 'Bhavani Wines': 186000, 'SV WINES': 242000, 'S V wines': 175000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 248000 },
+  { date: '13-Nov-25', 'Ambica Wines': 0, 'S V Wines': 222000, 'Bhavani Wines': 168000, 'SV WINES': 278000, 'S V wines': 134000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 208000 },
+  { date: '14-Nov-25', 'Ambica Wines': 0, 'S V Wines': 208000, 'Bhavani Wines': 201000, 'SV WINES': 235000, 'S V wines': 212000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 234000 },
+  { date: '15-Nov-25', 'Ambica Wines': 0, 'S V Wines': 200000, 'Bhavani Wines': 228000, 'SV WINES': 225000, 'S V wines': 152000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 229000 },
+  { date: '16-Nov-25', 'Ambica Wines': 0, 'S V Wines': 270000, 'Bhavani Wines': 254000, 'SV WINES': 322000, 'S V wines': 260000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 246000 },
+  { date: '17-Nov-25', 'Ambica Wines': 0, 'S V Wines': 0, 'Bhavani Wines': 0, 'SV WINES': 0, 'S V wines': 0, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 224000 },
+  { date: '18-Nov-25', 'Ambica Wines': 0, 'S V Wines': 0, 'Bhavani Wines': 0, 'SV WINES': 0, 'S V wines': 0, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 0 },
+  { date: '08-Nov-25', 'Ambica Wines': 0, 'S V Wines': 232000, 'Bhavani Wines': 214000, 'SV WINES': 298000, 'S V wines': 130000, 'Keerthi wines': 0, 'Bhavani Wines (II)': 0, 'Abhishek Wines': 241000 },
 ];

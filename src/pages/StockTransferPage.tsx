@@ -10,7 +10,7 @@ export const StockTransferPage: React.FC = () => {
 
   const [fromStoreId, setFromStoreId] = useState('');
   const [toStoreId, setToStoreId] = useState('');
-  const [transferDate, setTransferDate] = useState('2025-02-18');
+  const [transferDate, setTransferDate] = useState('2026-02-18');
 
   const [fromOpen, setFromOpen] = useState(false);
   const [fromFilter, setFromFilter] = useState('');

@@ -152,7 +152,7 @@ export const LoginPage: React.FC = () => {
       />
       <AlertDialog
         open={forgotOpen}
-        message="Local Demo Account: Use username 24084EG13sa (Outlet: JALSA WINES) or KUNTHAKAL (Syndicate) with any password."
+        message="Local Demo Account: Use username 24084EG13sa (Outlet: Janapriya Wines) or KUNTHAKAL (Syndicate) with any password."
         onOk={() => setForgotOpen(false)}
       />
     </div>

@@ -161,7 +161,7 @@ export interface StoreInfo {
   code: string;
   name: string;
   city: string;
-  label: string; // e.g. 'JALSA WINES - 24084EG13'
+  label: string; // e.g. 'Janapriya Wines - 24084EG13'
 }
 
 export interface StockTransferRow {

@@ -8,7 +8,7 @@
 ## 1. Navigation Inventory
 
 ### 1.1 Outlet Mode Top Horizontal Navigation (`00:02`–`02:36`)
-- **Left Branding**: `[LC Logo] Liquor Counter [JALSA WINES]` (note: Govira ownership notice placed discreetly as required without replacing layout).
+- **Left Branding**: `[LC Logo] Liquor Counter [Janapriya Wines]` (note: Govira ownership notice placed discreetly as required without replacing layout).
 - **Top Menu Items (right-aligned horizontal text links)**:
   1. `RETAIL` (menu present in outlet mode; items not opened in video — marked uncertain)
   2. `PRODUCT` (menu present; items not opened in video — marked uncertain)
@@ -86,12 +86,12 @@
 6. **Buttons & Actions**: Full-width royal blue `LOGIN` button (`#065bd9`), underlined `FORGOT PASSWORD` link below button.
 7. **Table Columns**: None.
 8. **Modal Behaviour**: `FORGOT PASSWORD` action (exact modal not demonstrated in video — marked uncertain, implement clean password-reset inquiry modal).
-9. **Expected User Interaction**: Enter username/password (or select demo outlet/syndicate credential), click `LOGIN` or press Enter -> transitions to Home Dashboard (`JALSA WINES` or `KUNTHAKAL`).
+9. **Expected User Interaction**: Enter username/password (or select demo outlet/syndicate credential), click `LOGIN` or press Enter -> transitions to Home Dashboard (`Janapriya Wines` or `KUNTHAKAL`).
 10. **Responsive Behaviour**: Desktop centered-right form overlay; mobile stacks form cleanly over dark scrim.
 
 ### Screen 2: Outlet Home Dashboard
 1. **Reference Timestamp**: `00:02` – `00:04`, `00:14` – `00:19` (`reference/screens/02_home_outlet.png`)
-2. **Screen Title**: `Home` (Outlet: `[JALSA WINES]`)
+2. **Screen Title**: `Home` (Outlet: `[Janapriya Wines]`)
 3. **Navigation Path**: Post-login / Click brand logo or `Home`
 4. **Layout Structure**: Top nav bar, `Home` pill badge, 3 horizontal equal-width KPI cards (`STOCK POSITION`, `STOCK LIFTING`, `SHORTS`), below which 2 equal-width bottom cards (`LAST 10 DAY SALE` bar chart on left, `SLOW MOVING PRODUCTS` table card on right). Note `00:14` shows updated `STOCK POSITION` `3,54,08,360` and `STOCK LIFTING` `3,19,41,315` immediately after ICDC submission (`+3,53,280` & `+3,34,883`).
 5. **Visible Fields**: None (chart toggle `DAILY` / `MONTHLY`).
@@ -105,9 +105,9 @@
 1. **Reference Timestamp**: `00:04` – `00:11` (`reference/screens/03_icdc_empty_error.png`, `03b_icdc_populated.png`, `03c_icdc_confirm_modal.png`, `03d_icdc_success_modal.png`)
 2. **Screen Title**: `Add ICDC`
 3. **Navigation Path**: `STOCK` -> `Upload ICDC` (or `Add ICDC`)
-4. **Layout Structure**: `Add ICDC` pill badge; Row 1: `SELECT STORE`, `INVOICE DATE`, `ICDC No`; Row 2: `Choose File | <filename>`, `PROCESS` button, right-aligned `Sheet Date : 15-Feb-2025` (when processed); Row 3: Full-width scrollable product entry table (empty shows `Please add products!!!`); Row 4: Totals summary bar (`42`, `0`, `272950`); Row 5: Bottom fixed footer with `CHALLAN :` (`Reference No`, `Amount`), `Issue Price`, `CESS`, `ADD. PREV. FEE`, `ADD. RET`, `TCS`, `Invoice Value`, and `SUBMIT` button.
-5. **Visible Fields**: `SELECT STORE` dropdown (`None` initially -> `JALSA WINES - 24084EG13`), `INVOICE DATE` date input (`15-Feb-2025`), `ICDC No` text input (`ICDC08425046134833`), File picker (`Choose File`), plus editable/parsed table rows & footer values.
-6. **Buttons & Actions**: `Choose File`, `PROCESS` (validates file presence -> shows red alert `File is required.` if missing; otherwise `Please Wait...` -> populates invoice items, header fields, challan & tax breakdown), `SUBMIT` (opens `Are you sure you want to submit 15-Feb-2025 invoice` `[YES] [NO]`), `[OK]` on `Invoice submitted Successfully`.
+4. **Layout Structure**: `Add ICDC` pill badge; Row 1: `SELECT STORE`, `INVOICE DATE`, `ICDC No`; Row 2: `Choose File | <filename>`, `PROCESS` button, right-aligned `Sheet Date : 15-Nov-2026` (when processed); Row 3: Full-width scrollable product entry table (empty shows `Please add products!!!`); Row 4: Totals summary bar (`42`, `0`, `272950`); Row 5: Bottom fixed footer with `CHALLAN :` (`Reference No`, `Amount`), `Issue Price`, `CESS`, `ADD. PREV. FEE`, `ADD. RET`, `TCS`, `Invoice Value`, and `SUBMIT` button.
+5. **Visible Fields**: `SELECT STORE` dropdown (`None` initially -> `Janapriya Wines - 24084EG13`), `INVOICE DATE` date input (`15-Nov-2026`), `ICDC No` text input (`ICDC08425046134833`), File picker (`Choose File`), plus editable/parsed table rows & footer values.
+6. **Buttons & Actions**: `Choose File`, `PROCESS` (validates file presence -> shows red alert `File is required.` if missing; otherwise `Please Wait...` -> populates invoice items, header fields, challan & tax breakdown), `SUBMIT` (opens `Are you sure you want to submit 15-Nov-2026 invoice` `[YES] [NO]`), `[OK]` on `Invoice submitted Successfully`.
 7. **Table Columns**: `No` | `✓` (green checkmark/include toggle) | `BRAND NO.` | `BRAND NAME` | `SIZE` (`12 | 750 ml`) | `MRP` | `CASES` | `BOTTLES` | `UNIT / BTL` (`7818 / 651.5`) | `TOTAL`.
 8. **Modal Behaviour**: Confirmation dialog (`YES`/`NO`), Success dialog (`Invoice submitted Successfully` -> `OK` resets form).
 9. **Expected User Interaction**: Select PDF/sample ICDC -> click `PROCESS` -> review parsed lines, totals & challan -> click `SUBMIT` -> `YES` -> `OK`.
@@ -120,10 +120,10 @@
 4. **Layout Structure**:
    - Store Selection Modal on entry: centered white modal with `SELECT STORE` dropdown + blue `OK` button.
    - Main 2-column split screen (~68% left workspace / ~32% right product list sidebar):
-     - **Left Area**: `Sale Entry` pill badge; Row 1: `CLOSING DATE *` (`15-Feb-2025`) with `(i)` info circle and `*last opening date 16-Oct-2024` caption below, centered `Total sale :18,000`; Row 2: Active product context line (`1199-MCDOWELL'S NO.1 LUXURY SUPREME WHISKY - Q - 750ml - 0(720)` or `0(Rs360-1944b, Rs370-48b, )`); Row 3: Two large outlined inputs side by side (`CLOSING CASES` and `CLOSING BOTTLES`); Row 4: Elevated white summary strip with 4 columns (`OPENING`, `CLOSING`, `SALE`, `PRICE`); Row 5: Two wide action buttons (`PREVIOUS` — disabled grey when at index 0 — and `NEXT` — dark navy `#003466`).
+     - **Left Area**: `Sale Entry` pill badge; Row 1: `CLOSING DATE *` (`15-Nov-2026`) with `(i)` info circle and `*last opening date 16-Oct-2024` caption below, centered `Total sale :18,000`; Row 2: Active product context line (`1199-MCDOWELL'S NO.1 LUXURY SUPREME WHISKY - Q - 750ml - 0(720)` or `0(Rs360-1944b, Rs370-48b, )`); Row 3: Two large outlined inputs side by side (`CLOSING CASES` and `CLOSING BOTTLES`); Row 4: Elevated white summary strip with 4 columns (`OPENING`, `CLOSING`, `SALE`, `PRICE`); Row 5: Two wide action buttons (`PREVIOUS` — disabled grey when at index 0 — and `NEXT` — dark navy `#003466`).
      - **Right Sidebar**: Outlined `SEARCH PRODUCT` input; scrollable stack of product cards (each showing `BrandNo-Name - Size` on top line, and 4 columns below: `Opening`, `Closing`, `Sale`, `Price`; selected card has `#b7d9f2` light blue fill and `#003466` border); fixed bottom pair of full-width dark navy buttons: `SAVE SALE` and `CLOSE COUNTER`.
 5. **Visible Fields**: `CLOSING DATE *`, `CLOSING CASES`, `CLOSING BOTTLES`, `SEARCH PRODUCT`.
-6. **Buttons & Actions**: `PREVIOUS`, `NEXT`, `SAVE SALE` (confirm `Are you sure you want to Save Sale on 15-Feb-2025?` -> `YES`/`NO` -> `Please wait...` -> snackbar `Sale Added Successfully` / `OK`), `CLOSE COUNTER` (confirm `Are you sure you want to Close Counter 15-Feb-2025?` -> `YES`/`NO` -> opens Counter Closing modal).
+6. **Buttons & Actions**: `PREVIOUS`, `NEXT`, `SAVE SALE` (confirm `Are you sure you want to Save Sale on 15-Nov-2026?` -> `YES`/`NO` -> `Please wait...` -> snackbar `Sale Added Successfully` / `OK`), `CLOSE COUNTER` (confirm `Are you sure you want to Close Counter 15-Nov-2026?` -> `YES`/`NO` -> opens Counter Closing modal).
 7. **Table Columns**: Summary strip columns (`OPENING`, `CLOSING`, `SALE`, `PRICE`); right sidebar card mini-columns (Opening, Closing, Sale, Price).
 8. **Modal Behaviour**: Store select modal, Save confirmation modal, Close Counter confirmation modal, `(i)` info tooltip/popover, plus snackbar.
 9. **Expected User Interaction**: Select store -> edit `CLOSING CASES` / `CLOSING BOTTLES` (auto-recalculates Closing bottles, Sale bottles, Price, Total Sale, and highlights sidebar card light blue) -> click `NEXT`/`PREVIOUS` or click any right-panel product card or filter via `SEARCH PRODUCT` -> click `SAVE SALE` -> click `CLOSE COUNTER`.
@@ -131,7 +131,7 @@
 
 ### Screen 5: Counter Closing (4-Stage Modal Wizard)
 1. **Reference Timestamp**: `01:05` – `02:36` (`reference/screens/05a_closing_step1_loading.png` .. `05g_closing_step4_excess.png`)
-2. **Screen Title**: `COUNTER CLOSING ON 15-Feb-2025`
+2. **Screen Title**: `COUNTER CLOSING ON 15-Nov-2026`
 3. **Navigation Path**: `Sale Entry` -> `CLOSE COUNTER` -> Confirm `YES`
 4. **Layout Structure**: Full-width modal (`~98%` viewport width, white surface, `[x]` top-right close) with 4-step stepper (`1 PREVIEW`, `2 OTHER INCOME`, `3 EXPENSES`, `4 CLOSING`) and stage-specific body:
    - **Stage 1 (PREVIEW)**: Top-left invoice status (`*OH!!! Invoice Not Updated Today` while loading / `*Great!!! Today Invoice Updated` green when synced), top-right `Export Excel` link, crisp bordered monochrome table, bottom-left `Total Liquor Sale : 18000`, bottom-right blue `Next` button.
@@ -153,10 +153,10 @@
 
 ### Screen 6: Sale Sheet Report
 1. **Reference Timestamp**: `02:37` – `03:17` (`reference/screens/06a_sale_sheet_top.png`, `06b_sale_sheet_summary.png`, `06c_sale_sheet_expenses.png`)
-2. **Screen Title**: `Sale Sheet` (`JALSA WINES,RAJAHMUNDRY` | `15-Feb-25 To 15-Feb-25`)
+2. **Screen Title**: `Sale Sheet` (`Janapriya Wines,RAJAHMUNDRY` | `15-Nov-25 To 15-Nov-25`)
 3. **Navigation Path**: `REPORTS` -> `Sale Sheet` (or post-Counter Closing report)
 4. **Layout Structure**: App controls (date range filter, store select, Print PDF / Download Excel controls) + authentic dual-column dense monochrome print sheet inside viewer frame:
-   - Header bar: Store Name (`JALSA WINES,RAJAHMUNDRY`) left, Date range (`15-Feb-25 To 15-Feb-25`) right.
+   - Header bar: Store Name (`Janapriya Wines,RAJAHMUNDRY`) left, Date range (`15-Nov-25 To 15-Nov-25`) right.
    - Two side-by-side product grid blocks (Items `1..106` on left half, `107..213` on right half, with `REC` column shaded light grey `#e2e2e2` and bolded!), ending with `TOTALS` row (`0`, `1,78,234`, `1,78,196`, `38`).
    - Below grids: `SUMMARY :-` 2-column table (`CLOSING STOCK`, `Liquor Sale`, `Beer Sale`, `Retail Sale`, `OTHER INCOME`, `TOTAL SALE`, `OPENING BALANCE`, `CASH`, `CARD`, `UPI`, `CHEQUE`, `EXPENSES`, `BALANCE`, `CLOSING BALANCE`).
    - Below summary: `EXPENSES :-` (`DATE`, `CATEGORY`, `AMOUNT`, `COMMENT`) and `OTHER INCOME :-` (`DATE`, `CATEGORY`, `AMOUNT`, `COMMENT`).
@@ -166,7 +166,7 @@
 1. **Reference Timestamp**: `03:18` – `04:03` (`reference/screens/07a_excise_sheet_top.png`, `07b_excise_sheet_totals.png`, `08a_excel_export_left.png`, `08b_excel_export_right.png`)
 2. **Screen Title**: `Stock Position` / `Excise Sheet` (`www.liquorcounter.in` / Govira watermark option)
 3. **Navigation Path**: `REPORTS` -> `Stock Position` (and Excel download)
-4. **Layout Structure**: Landscape register matching official paper excise register (`24084EG13` | `JALSA WINES,RAJAHMUNDRY` | `15-Feb-25 To 15-Feb-25`):
+4. **Layout Structure**: Landscape register matching official paper excise register (`24084EG13` | `Janapriya Wines,RAJAHMUNDRY` | `15-Nov-25 To 15-Nov-25`):
    - Top row groups: `SNO`, `NAME`, `OPENING BALANCE` (9 pack columns: `2L`, `1L`, `Q`, `P`, `N`, `D`, `TIN`, `LB`, `SB`), `RECEIPTS` (9 cols), `ISSUES` (9 cols), `CLOSING BALANCE` (9 cols), ending with bold column totals row across all 36 size sub-columns!
    - **Excel Export (`salesheet_<ts>_<ts>.xlsx`)**: Demonstrated columns `A..AB`:
      `SNo`, `PID`, `Category`, `SubCategory`, `Origin`, `Manufacturer`, `HSNCode`, `BRAND NO`, `BRAND NAME`, `PT`, `QTY`, `OB`, `REC`, `STK In`, `TOTAL`, `CB`, `STK OUT`, `SALE`, `MRP BREAKUP`, `AMOUNT`, `CurMRP`, `CurBRate`, `Add.RET`, `Add.PRE.FEE`, `CESS`, `CurLPrice`, `CBLPrice`, `CBSalePrice`.
@@ -181,13 +181,13 @@
 1. **Reference Timestamp**: `04:13` – `04:45` (`reference/screens/10a_stock_transfer_from.png` .. `10c_stock_transfer_added.png`)
 2. **Screen Title**: `Stock Transfer`
 3. **Navigation Path**: `STOCK` -> `Stock Transfer`
-4. **Layout Structure**: `Stock Transfer` pill badge; Row 1: `FROM STORE` searchable dropdown, `TO STORE` searchable dropdown, `DATE *` (`18-Feb-2025`); Row 2: `SELECT PRODUCT` searchable dropdown (`search with brandno or name`, shows red `*Please select FromStore and ToStore` until both chosen); Row 3 (appears when product chosen): `BRAND NO.`, `BRAND NAME`, `SIZE`, `STOCK`, `CASES *`, `BOTTLES *`, `[ADD]` button; Row 4: Dense dark-navy header table (`No`, `[trash]`, `BRAND NO.`, `BRAND NAME`, `SIZE`, `MRP`, `CUR STK`, `TRA CASES`, `TRA BTLS`, `BTL RATE`, `TOTAL`); Row 5: Totals row (`1`, `0`, `3378.24`); Row 6: Fixed footer (`TURNOVERTAX`, `TCS`, `MRP ROUND OFF`, `SPECIAL CESS`, `[SUBMIT]`).
+4. **Layout Structure**: `Stock Transfer` pill badge; Row 1: `FROM STORE` searchable dropdown, `TO STORE` searchable dropdown, `DATE *` (`18-Nov-2026`); Row 2: `SELECT PRODUCT` searchable dropdown (`search with brandno or name`, shows red `*Please select FromStore and ToStore` until both chosen); Row 3 (appears when product chosen): `BRAND NO.`, `BRAND NAME`, `SIZE`, `STOCK`, `CASES *`, `BOTTLES *`, `[ADD]` button; Row 4: Dense dark-navy header table (`No`, `[trash]`, `BRAND NO.`, `BRAND NAME`, `SIZE`, `MRP`, `CUR STK`, `TRA CASES`, `TRA BTLS`, `BTL RATE`, `TOTAL`); Row 5: Totals row (`1`, `0`, `3378.24`); Row 6: Fixed footer (`TURNOVERTAX`, `TCS`, `MRP ROUND OFF`, `SPECIAL CESS`, `[SUBMIT]`).
 
 ### Screen 10: Multi-Outlet Sales Report
 1. **Reference Timestamp**: `04:48` – `05:39` (`reference/screens/11a_reports_dropdown.png` .. `11c_multi_sale_report_totals.png`)
 2. **Screen Title**: `Sale Report`
 3. **Navigation Path**: `REPORTS` -> `Sale Report`
-4. **Layout Structure**: `Sale Report` pill badge; Filter toolbar: `START *` (`01-Feb-2025`), `END *` (`18-Feb-2025`), `STORES` multi-select with chips (`S V Wines x`, `Bhavani ... x`, `SV WINES x`, `+5`), `SELECT CATEGORY` (`COMPANY WISE`, etc.), `GET` navy button, Cloud-download export button (opens menu: `Download Pdf`, `Download Excel`); Wide horizontally-scrollable comparison table with 2-tier navy header (`PRODUCT`, `TOTAL CASES`, `<Store Name>` spanning `Cases`, `Amount`, `Cont.`) and bottom pinned summary rows: `TOTAL SALE AMOUNT` (dark navy `#003267`), `TOTAL COUNTER` (medium blue `#0368a8`), `SHORT/EXCESS` (white row showing negative/positive variance).
+4. **Layout Structure**: `Sale Report` pill badge; Filter toolbar: `START *` (`01-Nov-2026`), `END *` (`18-Nov-2026`), `STORES` multi-select with chips (`S V Wines x`, `Bhavani ... x`, `SV WINES x`, `+5`), `SELECT CATEGORY` (`COMPANY WISE`, etc.), `GET` navy button, Cloud-download export button (opens menu: `Download Pdf`, `Download Excel`); Wide horizontally-scrollable comparison table with 2-tier navy header (`PRODUCT`, `TOTAL CASES`, `<Store Name>` spanning `Cases`, `Amount`, `Cont.`) and bottom pinned summary rows: `TOTAL SALE AMOUNT` (dark navy `#003267`), `TOTAL COUNTER` (medium blue `#0368a8`), `SHORT/EXCESS` (white row showing negative/positive variance).
 
 ### Screen 11: Indent Estimate
 1. **Reference Timestamp**: `05:42` – `06:50` (`reference/screens/12_indent_estimate.png`)

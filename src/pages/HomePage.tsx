@@ -4,8 +4,8 @@ import { SYNDICATE_DAILY_SERIES, SYNDICATE_STORES } from '../data/seedData';
 import { formatIN } from '../utils/format';
 
 const OUTLET_DATES = [
-  '09-Feb-25', '10-Feb-25', '11-Feb-25', '12-Feb-25', '13-Feb-25',
-  '14-Feb-25', '15-Feb-25', '16-Feb-25', '17-Feb-25', '18-Feb-25',
+  '09-Nov-25', '10-Nov-25', '11-Nov-25', '12-Nov-25', '13-Nov-25',
+  '14-Nov-25', '15-Nov-25', '16-Nov-25', '17-Nov-25', '18-Nov-25',
 ];
 
 const SYNDICATE_LEGEND = [
@@ -182,10 +182,10 @@ export const HomePage: React.FC = () => {
     );
   }
 
-  // OUTLET MODE (JALSA WINES) matching 00:02 and 00:14
+  // OUTLET MODE (Janapriya Wines) matching 00:02 and 00:14
   const liveStockPosition = state.stockPosition - (state.counterClosing.submitted ? totalLiquorSale : 0);
   const dailySales = OUTLET_DATES.map((d) => {
-    if (d === '15-Feb-25' && totalLiquorSale > 0) return totalLiquorSale;
+    if (d === '15-Nov-25' && totalLiquorSale > 0) return totalLiquorSale;
     return 0;
   });
   const maxBar = Math.max(1, ...dailySales);

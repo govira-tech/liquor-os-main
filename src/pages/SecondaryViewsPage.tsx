@@ -41,9 +41,7 @@ export const SecondaryViewsPage: React.FC<{ route: RouteId }> = ({ route }) => {
     <div style={{ minHeight: 'calc(100vh - 54px)', paddingBottom: 32 }}>
       <div className="lc-page-pill-row">
         <span className="lc-page-pill">{title}</span>
-        <span style={{ fontSize: 11.5, color: '#6b7280', paddingRight: 12 }}>
-          Synthetic local demo view (menu entry present in LiquorCounter.mp4; exact inner screen not filmed)
-        </span>
+
       </div>
 
       <div style={{ padding: '4px 16px' }}>
@@ -207,7 +205,7 @@ export const SecondaryViewsPage: React.FC<{ route: RouteId }> = ({ route }) => {
                       </tr>
                     ))}
                     <tr>
-                      <td>15-Feb-2025</td>
+                      <td>15-Nov-2026</td>
                       <td>{OUTLET_STORE.label}</td>
                       <td className="left">Opening Stock Lifting Balance</td>
                       <td>Verified</td>

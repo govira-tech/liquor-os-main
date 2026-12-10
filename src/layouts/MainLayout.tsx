@@ -252,7 +252,7 @@ export const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }
                     switchMode('outlet');
                   }}
                 >
-                  <span>Outlet Mode (JALSA WINES)</span>
+                  <span>Outlet Mode (Janapriya Wines)</span>
                 </button>
                 <button
                   type="button"

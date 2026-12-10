@@ -61,7 +61,7 @@ export function getInitialState(): PersistedState {
     mode: 'outlet',
     route: 'login',
     activeStoreId: OUTLET_STORE.id,
-    closingDate: '2025-02-15',
+    closingDate: '2026-02-15',
     icdcUploadedToday: false,
     stockPosition: INITIAL_KPI.stockPosition,
     stockLifting: INITIAL_KPI.stockLifting,
@@ -70,7 +70,7 @@ export function getInitialState(): PersistedState {
     saleClosings: buildDefaultSaleClosings(products),
     icdcHistory: [],
     counterClosing: {
-      date: '2025-02-15',
+      date: '2026-02-15',
       storeId: OUTLET_STORE.id,
       liquorSale: 0,
       beerSale: 0,

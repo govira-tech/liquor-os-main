@@ -15,10 +15,10 @@
 ### 2. Add / Upload ICDC (`00:04`–`00:11`)
 | Field Label | Type | Sample Value | Validation / Behaviour |
 |---|---|---|---|
-| `SELECT STORE` | select | `None` -> `JALSA WINES - 24084EG13` | Auto-filled on PDF `PROCESS` or selectable manually |
-| `INVOICE DATE` | date (`dd-MMM-yyyy`) | `15-Feb-2025` | Auto-filled on PDF `PROCESS` or editable |
+| `SELECT STORE` | select | `None` -> `Janapriya Wines - 24084EG13` | Auto-filled on PDF `PROCESS` or selectable manually |
+| `INVOICE DATE` | date (`dd-MMM-yyyy`) | `15-Nov-2026` | Auto-filled on PDF `PROCESS` or editable |
 | `ICDC No` | text | `ICDC08425046134833` | Auto-filled on `PROCESS` |
-| File Picker (`Choose File`) | file (`.pdf`) | `ICDC - 24084EG13_1...2-25_Jalsa wines.pdf` | Clicking `PROCESS` without file displays pink banner `File is required.` |
+| File Picker (`Choose File`) | file (`.pdf`) | `ICDC - 24084EG13_1...2-25_Janapriya Wines.pdf` | Clicking `PROCESS` without file displays pink banner `File is required.` |
 | `CHALLAN` (`Reference No`, `Amount`) | display/editable | `80209055472024`, `334720` | Populated after `PROCESS` |
 | `Issue Price` | currency decimal | `272,950.00` | Sum of line totals |
 | `CESS` | currency decimal | `1,797.69` | Calculated/parsed tax component |
@@ -30,8 +30,8 @@
 ### 3. Sale Entry (`00:20`–`01:04`)
 | Field Label | Type | Sample Value | Validation / Behaviour |
 |---|---|---|---|
-| `SELECT STORE` (Modal) | select | `JALSA WINES - 24084EG13` | Required before loading sheet |
-| `CLOSING DATE *` | date (`dd-MMM-yyyy`) | `15-Feb-2025` | Shows `*last opening date 16-Oct-2024` below |
+| `SELECT STORE` (Modal) | select | `Janapriya Wines - 24084EG13` | Required before loading sheet |
+| `CLOSING DATE *` | date (`dd-MMM-yyyy`) | `15-Nov-2026` | Shows `*last opening date 16-Oct-2024` below |
 | `CLOSING CASES` | integer input | `88` -> `86` | Auto-recalculates `CLOSING`, `SALE`, `PRICE`, `Total sale` live |
 | `CLOSING BOTTLES` | integer input | `0` -> `12` | Total closing bottles = `(Closing Cases * packQty) + Closing Bottles` |
 | `SEARCH PRODUCT` | text search | `""` | Filters right-hand product card list by brand no, name, or size |
@@ -54,7 +54,7 @@
 |---|---|---|---|
 | `FROM STORE` | searchable select | `S V Wines - 24074082` | Filters `TO STORE` (excludes `FROM STORE`) & loads stock |
 | `TO STORE` | searchable select | `SV WINES - 24074085` | Destination outlet |
-| `DATE *` | date | `18-Feb-2025` | Transfer date |
+| `DATE *` | date | `18-Nov-2026` | Transfer date |
 | `SELECT PRODUCT` | searchable select | `TROPICANA VSOP BRANDY (180 ml) (1216)` | Disabled/warns `*Please select FromStore and ToStore` until both chosen |
 | `BRAND NO.` / `BRAND NAME` / `SIZE` / `STOCK` | read-only fields | `1216` / `TROPICANA VSOP BRANDY` / `48 | 180ml` / `1/0` | Appears when product selected |
 | `CASES *` / `BOTTLES *` | integer inputs | `1` / `0` | Validates against `CUR STK` (`1/0`), `ADD` appends row |
@@ -62,8 +62,8 @@
 ### 6. Multi-Outlet Sale Report (`05:01`–`05:38`)
 | Field Label | Type | Sample Value | Behaviour |
 |---|---|---|---|
-| `START *` | date | `01-Feb-2025` | Report start date |
-| `END *` | date | `18-Feb-2025` | Report end date |
+| `START *` | date | `01-Nov-2026` | Report start date |
+| `END *` | date | `18-Nov-2026` | Report end date |
 | `STORES` | multi-select chip dropdown | `S V Wines`, `Bhavani Wines`, `SV WINES`, `+5` | Select/deselect outlets dynamically |
 | `SELECT CATEGORY` | select | `COMPANY WISE` (also `BRAND WISE`, `CATEGORY WISE`, `SIZE WISE`) | Changes row grouping |
 

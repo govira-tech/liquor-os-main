@@ -149,14 +149,14 @@ export const AddIcdcPage: React.FC<{ manualMode?: boolean }> = ({ manualMode = f
     const stockDelta = isExactBatch
       ? SAMPLE_ICDC_BATCH.stockPositionDelta
       : items
-          .filter((i) => i.checked)
-          .reduce((s, i) => s + (i.cases * i.packQty + i.bottles) * i.mrp, 0);
+        .filter((i) => i.checked)
+        .reduce((s, i) => s + (i.cases * i.packQty + i.bottles) * i.mrp, 0);
 
     submitIcdc(
       {
         storeId: selectedStore.id,
         storeName: selectedStore.label,
-        invoiceDate: invoiceDate || '2025-02-15',
+        invoiceDate: invoiceDate || '2026-02-15',
         icdcNo: icdcNo || 'ICDC08425046134833',
         fileName,
         challanRef,
@@ -529,7 +529,7 @@ export const AddIcdcPage: React.FC<{ manualMode?: boolean }> = ({ manualMode = f
 
       <ConfirmDialog
         open={confirmOpen}
-        message={`Are you sure you want to submit ${formatDateDDMMMYYYY(invoiceDate || '2025-02-15')} invoice`}
+        message={`Are you sure you want to submit ${formatDateDDMMMYYYY(invoiceDate || '2026-02-15')} invoice`}
         onYes={handleConfirmSubmit}
         onNo={() => setConfirmOpen(false)}
       />

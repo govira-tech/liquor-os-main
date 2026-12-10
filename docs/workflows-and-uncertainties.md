@@ -6,7 +6,7 @@
 
 ### Workflow A — Login & Outlet Home (`00:00`–`00:03`)
 1. User arrives on Login overlay (`24084EG13sa` / password).
-2. Clicks `LOGIN` -> authenticates and routes to `Home` dashboard for `[JALSA WINES]`.
+2. Clicks `LOGIN` -> authenticates and routes to `Home` dashboard for `[Janapriya Wines]`.
 3. Top bar switches to Outlet Navigation (`RETAIL`, `PRODUCT`, `STOCK`, `SALE`, `REPORTS`, `CREDITS`, `24084EG13sa`).
 4. 3 KPI cards render (`STOCK POSITION`, `STOCK LIFTING`, `SHORTS`) + `LAST 10 DAY SALE` chart (`DAILY`/`MONTHLY`) + `SLOW MOVING PRODUCTS`.
 
@@ -15,7 +15,7 @@
 2. Clicking `PROCESS` without selecting a file renders pink validation alert `File is required.`.
 3. Selecting an ICDC PDF (or sample ICDC file in our demo) populates filename next to `Choose File`.
 4. Click `PROCESS` -> shows `Please Wait...` overlay -> auto-populates `SELECT STORE`, `INVOICE DATE`, `ICDC No`, `Sheet Date`, product table rows (with green `✓`), case/bottle/total footer (`42`, `0`, `272950`), `CHALLAN` info, tax fields (`Issue Price`, `CESS`, `ADD. PREV. FEE`, `ADD. RET`, `TCS`, `Invoice Value`).
-5. Click `SUBMIT` -> modal `Are you sure you want to submit 15-Feb-2025 invoice` (`YES`/`NO`).
+5. Click `SUBMIT` -> modal `Are you sure you want to submit 15-Nov-2026 invoice` (`YES`/`NO`).
 6. Click `YES` -> modal `Invoice submitted Successfully` (`OK`) -> clears form and increments Home KPIs (`STOCK POSITION` & `STOCK LIFTING`).
 
 ### Workflow C — Sale Entry (`00:17`–`01:04`)
@@ -26,11 +26,11 @@
 5. Selected card in right list gets light-blue highlight and live-updated numbers (`1056 | 1044 | 12 | 8640`).
 6. Click `NEXT` -> advances to `1199-... - P - 375ml` (handles multi-MRP batch string `0(Rs360-1944b, Rs370-48b, )`); typing `80` cases and `46` bottles updates `CLOSING` = `1966`, `SALE` = `26`, `PRICE` = `9360`, `Total sale :18,000`.
 7. User can scroll or search in `SEARCH PRODUCT` and click any card to jump directly.
-8. Click `SAVE SALE` -> confirmation `Are you sure you want to Save Sale on 15-Feb-2025?` (`YES`/`NO`) -> `Please wait...` -> snackbar `Sale Added Successfully   OK`.
-9. Click `CLOSE COUNTER` -> confirmation `Are you sure you want to Close Counter 15-Feb-2025?` (`YES`/`NO`).
+8. Click `SAVE SALE` -> confirmation `Are you sure you want to Save Sale on 15-Nov-2026?` (`YES`/`NO`) -> `Please wait...` -> snackbar `Sale Added Successfully   OK`.
+9. Click `CLOSE COUNTER` -> confirmation `Are you sure you want to Close Counter 15-Nov-2026?` (`YES`/`NO`).
 
 ### Workflow D — Counter Closing 4-Stage Wizard (`01:05`–`02:36`)
-1. Opens `COUNTER CLOSING ON 15-Feb-2025` modal on Stage `1 PREVIEW` (`Fetching Data!!!` + `*OH!!! Invoice Not Updated Today`, then flips to `*Great!!! Today Invoice Updated` + product rows + `Total Liquor Sale : 18000`).
+1. Opens `COUNTER CLOSING ON 15-Nov-2026` modal on Stage `1 PREVIEW` (`Fetching Data!!!` + `*OH!!! Invoice Not Updated Today`, then flips to `*Great!!! Today Invoice Updated` + product rows + `Total Liquor Sale : 18000`).
 2. User can click `Export Excel` or `Next` -> moves to `2 OTHER INCOME`.
 3. Optionally select `Category`, enter `Amount`, `Comment`, click `ADD` (updates `Total : <N>` and table). Click `Next` -> moves to `3 EXPENSES`.
 4. Select `STOCK_OUT`, enter `100`, click `ADD` -> row appears with delete icon, `STOCK_OUT`, `100`, `Total : 100`. Click `Next` -> moves to `4 CLOSING`.
@@ -65,9 +65,9 @@ The following items appear in navigation menus or static slides without interact
    - `REPORTS -> Expense Report`, `Tags Report`, `Stock Lifting`, `Purchase Report`, `Purchase Details`, `Transfer Details`, `Transfer Report`, `Shorts`.
    *(All of these will either open clean faithful placeholder/functional views built with the exact same design system or clearly indicate synthetic demo sub-views so every single visible menu link works!)*
 2. **Exact Backend Excise Duty / Tax Calculation Formulas**:
-   - In `Add ICDC` and `Stock Transfer`, values like `CESS`, `ADD. PREV. FEE`, `ADD. RET`, `TCS`, `TURNOVERTAX`, `MRP ROUND OFF`, `SPECIAL CESS`, and `CurBPrice` / `CurLPrice` are shown on screen (`15-Feb-2025` Jalsa Wines ICDC and `18-Feb-2025` Tropicana transfer), but exact Telangana/Andhra Pradesh excise slab formulas across all brands aren't specified in the video. We preserve exact demonstrated values for those rows and use clearly documented proportional synthetic rate formulas for custom additions.
+   - In `Add ICDC` and `Stock Transfer`, values like `CESS`, `ADD. PREV. FEE`, `ADD. RET`, `TCS`, `TURNOVERTAX`, `MRP ROUND OFF`, `SPECIAL CESS`, and `CurBPrice` / `CurLPrice` are shown on screen (`15-Nov-2026` Janapriya Wines ICDC and `18-Nov-2026` Tropicana transfer), but exact Telangana/Andhra Pradesh excise slab formulas across all brands aren't specified in the video. We preserve exact demonstrated values for those rows and use clearly documented proportional synthetic rate formulas for custom additions.
 3. **PDF Upload Parsing (`Choose File -> PROCESS`)**:
-   - The real server parses an ICDC PDF (`ICDC - 24084EG13_1...2-25_Jalsa wines.pdf`). In our local browser-first app, selecting ANY file (or clicking a quick "Load Sample ICDC PDF" helper if desired, or uploading any `.pdf` / `.json` / `.csv`) triggers realistic processing: if the filename contains `jalsa` or any `.pdf` is selected without custom text, it parses the exact demonstrated Jalsa Wines 15-Feb-2025 ICDC batch (and can also parse JSON/CSV or filename hints), while preserving the exact `File is required.` error when no file is selected.
+   - The real server parses an ICDC PDF (`ICDC - 24084EG13_1...2-25_Janapriya Wines.pdf`). In our local browser-first app, selecting ANY file (or clicking a quick "Load Sample ICDC PDF" helper if desired, or uploading any `.pdf` / `.json` / `.csv`) triggers realistic processing: if the filename contains `jalsa` or any `.pdf` is selected without custom text, it parses the exact demonstrated Janapriya Wines 15-Nov-2026 ICDC batch (and can also parse JSON/CSV or filename hints), while preserving the exact `File is required.` error when no file is selected.
 4. **FIFO Multi-MRP Batch Pricing Edge Cases**:
    - Shown on item `1199 - P - 375ml`: `0(Rs360-1944b, Rs370-48b, )`. We implement exact FIFO batch depletion across `Rs360 (1944b)` then `Rs370 (48b)`.
 5. **Counter Closing Formula Sign Convention**:
