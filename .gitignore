@@ -1,6 +1,8 @@
 # Dependencies and build output
 node_modules/
 dist/
+data/
+docs/regression_before/
 
 # Extracted raw video frames & large reference video (keep canonical reference/screens/ and docs/)
 reference/frames_1fps/

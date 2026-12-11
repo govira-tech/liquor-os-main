@@ -5,6 +5,7 @@ import { AddIcdcPage } from './pages/AddIcdcPage';
 import { ExciseSheetPage } from './pages/ExciseSheetPage';
 import { HomePage } from './pages/HomePage';
 import { IndentEstimatePage } from './pages/IndentEstimatePage';
+import { IndentImportPage } from './pages/IndentImportPage';
 import { LegacyDashboardPage } from './pages/LegacyDashboardPage';
 import { LoginPage } from './pages/LoginPage';
 import { MobileCompanionPage } from './pages/MobileCompanionPage';
@@ -74,6 +75,8 @@ const AppContent: React.FC = () => {
         return <MultiSaleReportPage />;
       case 'indent-estimate':
         return <IndentEstimatePage />;
+      case 'indent-import':
+        return <IndentImportPage />;
       case 'profit-loss':
         return <ProfitLossPage />;
       default:

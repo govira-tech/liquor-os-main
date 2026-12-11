@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "totalCases": 20,
+  "results": [
+    {
+      "group": "ICDC",
+      "name": "3. Invalid non-PDF file",
+      "passed": true,
+      "details": "INVALID_PDF: Invalid PDF file: missing %PDF- signature header."
+    },
+    {
+      "group": "ICDC",
+      "name": "4. Corrupted PDF file",
+      "passed": true,
+      "details": "CORRUPTED_PDF: Failed to open PDF document (Invalid PDF structure.)."
+    },
+    {
+      "group": "ICDC",
+      "name": "5. PDF with missing fields",
+      "passed": true,
+      "details": "Blocked cleanly: Invoice date is required. ICDC number is required."
+    },
+    {
+      "group": "ICDC",
+      "name": "6. PDF with ambiguous/unknown product names",
+      "passed": true,
+      "details": "Flagged both rows for manual SKU resolution"
+    },
+    {
+      "group": "ICDC",
+      "name": "7. PDF with arithmetic discrepancies",
+      "passed": true,
+      "details": "PDF Text ExtractionConfidence: 76%Rows: 1SHA-256: 8968e56d65…| Warnings: Sum of row totals (₹11,902.00) differs from printed Issue Price (₹1"
+    },
+    {
+      "group": "ICDC",
+      "name": "2. Scanned image-only ICDC PDF (Tesseract OCR)",
+      "passed": true,
+      "details": "OCR ExtractionConfidence: 91%Rows: 1SHA-256: 0e43d43e70…| Warnings: Scanned or image-based PDF detected (no readable text layer). Running local OCR. | ICDC=ICDC20260CR777"
+    },
+    {
+      "group": "ICDC",
+      "name": "1 & 9. Valid text PDF + manual correction + submit",
+      "passed": true,
+      "details": "ICDC2026TEXT101 persisted (SHA=a62aecf91f5c)"
+    },
+    {
+      "group": "ICDC",
+      "name": "8. Duplicate ICDC blocked in UI & SQLite 409",
+      "passed": true,
+      "details": "Duplicate file blocked: exact PDF (SHA-256 a62aecf91f5c…) was already submitted as \"icdc_valid_text.pdf\"."
+    },
+    {
+      "group": "INDENT",
+      "name": "2. Valid BIFF8 XLS import extraction",
+      "passed": true,
+      "details": "Method: xls-sheetConfidence: 96%SHA-256: a733a39a6d…Unresolved SKUs: 0Missing Qty: 0 | Approved: AVAILABLEDispatched: AVAILABLEReceived: UNAVAILABLE"
+    },
+    {
+      "group": "INDENT",
+      "name": "3. CSV indent extraction + unavailable stage preservation",
+      "passed": true,
+      "details": "Method: csv-tableConfidence: 96%SHA-256: b4ddeaeb2b…Unresolved SKUs: 0Missing Qty: 0"
+    },
+    {
+      "group": "INDENT",
+      "name": "4. Text-based Indent PDF extraction",
+      "passed": true,
+      "details": "Method: pdf-textConfidence: 96%SHA-256: 45b10cb66c…Unresolved SKUs: 0Missing Qty: 0"
+    },
+    {
+      "group": "INDENT",
+      "name": "5. Scanned image-only Indent PDF (OCR)",
+      "passed": true,
+      "details": "Method: pdf-ocrConfidence: 90%SHA-256: a94eb0000d…Unresolved SKUs: 0Missing Qty: 0"
+    },
+    {
+      "group": "INDENT",
+      "name": "6. Unknown brand number flagged without guessing",
+      "passed": true,
+      "details": "1UNKNOWN99989998Unknown product (9998 / 9998)750ml1850Unavailable in indent-- Unmapped / S"
+    },
+    {
+      "group": "INDENT",
+      "name": "7. Ambiguous pack size flagged for manual review",
+      "passed": true,
+      "details": "1AMBIGUOUS11991199BrandNo 1199 has 4 pack variants (Q/P/N/1L); pack size required.Missing7"
+    },
+    {
+      "group": "INDENT",
+      "name": "8. Missing quantities preserved as null/missing",
+      "passed": true,
+      "details": "Method: csv-tableConfidence: 96%SHA-256: 151b8436c4…Unresolved SKUs: 0Missing Qty: 1"
+    },
+    {
+      "group": "INDENT",
+      "name": "1 & 9a. Valid XLSX + Manual mapping/edit + Import persisted",
+      "passed": true,
+      "details": "SHA=c2aa5ec480ff"
+    },
+    {
+      "group": "INDENT",
+      "name": "9b. Duplicate indent blocked",
+      "passed": true,
+      "details": "Duplicate file blocked: exact file (SHA-256 c2aa5ec480ff…) already imported as \"indent_valid.xlsx\"."
+    },
+    {
+      "group": "PERSISTENCE",
+      "name": "SHA-256 binary evidence retrieval",
+      "passed": true,
+      "details": "Both ICDC PDF & Indent XLSX verified byte-for-byte"
+    },
+    {
+      "group": "PERSISTENCE",
+      "name": "Fresh context restart reload from SQLite",
+      "passed": true,
+      "details": "All ICDC, Indent & Stock Ledger records restored"
+    },
+    {
+      "group": "ISOLATION",
+      "name": "Indent Estimate worksheet untouched",
+      "passed": true,
+      "details": "Original Indent Estimate table renders normally"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "comparisons": [
+    {
+      "viewport": "1440x900",
+      "screen": "login.png",
+      "overflow": false,
+      "beforeSize": "1440x900",
+      "afterSize": "1440x900",
+      "pixelDiffPct": 0
+    },
+    {
+      "viewport": "1440x900",
+      "screen": "home.png",
+      "overflow": false,
+      "beforeSize": "1440x900",
+      "afterSize": "1440x900",
+      "pixelDiffPct": 0.26
+    },
+    {
+      "viewport": "1440x900",
+      "screen": "add_icdc.png",
+      "overflow": false,
+      "beforeSize": "1440x900",
+      "afterSize": "1440x900",
+      "pixelDiffPct": 0.15
+    },
+    {
+      "viewport": "1440x900",
+      "screen": "sale_entry.png",
+      "overflow": false,
+      "beforeSize": "1440x900",
+      "afterSize": "1440x900",
+      "pixelDiffPct": 0.09
+    },
+    {
+      "viewport": "1440x900",
+      "screen": "sale_sheet.png",
+      "overflow": false,
+      "beforeSize": "1440x900",
+      "afterSize": "1440x900",
+      "pixelDiffPct": 0.28
+    },
+    {
+      "viewport": "1440x900",
+      "screen": "indent_estimate.png",
+      "overflow": false,
+      "beforeSize": "1440x900",
+      "afterSize": "1440x900",
+      "pixelDiffPct": 0.09
+    },
+    {
+      "viewport": "1440x900",
+      "screen": "indent_import.png",
+      "overflow": false
+    },
+    {
+      "viewport": "1280x800",
+      "screen": "login.png",
+      "overflow": false,
+      "beforeSize": "1280x800",
+      "afterSize": "1280x800",
+      "pixelDiffPct": 0
+    },
+    {
+      "viewport": "1280x800",
+      "screen": "home.png",
+      "overflow": false,
+      "beforeSize": "1280x800",
+      "afterSize": "1280x800",
+      "pixelDiffPct": 0.33
+    },
+    {
+      "viewport": "1280x800",
+      "screen": "add_icdc.png",
+      "overflow": false,
+      "beforeSize": "1280x800",
+      "afterSize": "1280x800",
+      "pixelDiffPct": 0.19
+    },
+    {
+      "viewport": "1280x800",
+      "screen": "sale_entry.png",
+      "overflow": false,
+      "beforeSize": "1280x800",
+      "afterSize": "1280x800",
+      "pixelDiffPct": 0.12
+    },
+    {
+      "viewport": "1280x800",
+      "screen": "sale_sheet.png",
+      "overflow": false,
+      "beforeSize": "1280x800",
+      "afterSize": "1280x800",
+      "pixelDiffPct": 0.35
+    },
+    {
+      "viewport": "1280x800",
+      "screen": "indent_estimate.png",
+      "overflow": false,
+      "beforeSize": "1280x800",
+      "afterSize": "1280x800",
+      "pixelDiffPct": 0.11
+    },
+    {
+      "viewport": "1280x800",
+      "screen": "indent_import.png",
+      "overflow": false
+    },
+    {
+      "viewport": "1024x768",
+      "screen": "login.png",
+      "overflow": false,
+      "beforeSize": "1024x768",
+      "afterSize": "1024x768",
+      "pixelDiffPct": 0
+    },
+    {
+      "viewport": "1024x768",
+      "screen": "home.png",
+      "overflow": false,
+      "beforeSize": "1024x768",
+      "afterSize": "1024x768",
+      "pixelDiffPct": 0.26
+    },
+    {
+      "viewport": "1024x768",
+      "screen": "add_icdc.png",
+      "overflow": false,
+      "beforeSize": "1024x768",
+      "afterSize": "1024x768",
+      "pixelDiffPct": 0.25
+    },
+    {
+      "viewport": "1024x768",
+      "screen": "sale_entry.png",
+      "overflow": false,
+      "beforeSize": "1024x768",
+      "afterSize": "1024x768",
+      "pixelDiffPct": 0.15
+    },
+    {
+      "viewport": "1024x768",
+      "screen": "sale_sheet.png",
+      "overflow": false,
+      "beforeSize": "1024x768",
+      "afterSize": "1024x768",
+      "pixelDiffPct": 0.45
+    },
+    {
+      "viewport": "1024x768",
+      "screen": "indent_estimate.png",
+      "overflow": false,
+      "beforeSize": "1024x768",
+      "afterSize": "1024x768",
+      "pixelDiffPct": 0.15
+    },
+    {
+      "viewport": "1024x768",
+      "screen": "indent_import.png",
+      "overflow": false
+    },
+    {
+      "viewport": "390x844",
+      "screen": "login.png",
+      "overflow": false,
+      "beforeSize": "390x844",
+      "afterSize": "390x844",
+      "pixelDiffPct": 0
+    },
+    {
+      "viewport": "390x844",
+      "screen": "mobile_home.png",
+      "overflow": false,
+      "beforeSize": "390x844",
+      "afterSize": "390x844",
+      "pixelDiffPct": 0
+    }
+  ]
+}

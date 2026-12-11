@@ -38,6 +38,7 @@ const REPORT_ITEMS: DropdownOption[] = [
   { label: 'Transfer Report', route: 'transfer-report', icon: 'swap' },
   { label: 'Shorts', route: 'shorts-report', icon: 'tag' },
   { label: 'Indent Estimate', route: 'indent-estimate', icon: 'tag' },
+  { label: 'Indent Import', route: 'indent-import', icon: 'doc' },
 ];
 
 function MenuIcon({ kind }: { kind: DropdownOption['icon'] }) {

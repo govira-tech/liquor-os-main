@@ -17,6 +17,7 @@ export type RouteId =
   | 'stock-position'
   | 'sale-report'
   | 'indent-estimate'
+  | 'indent-import'
   | 'profit-loss'
   | 'expense-report'
   | 'tags-report'
@@ -60,11 +61,34 @@ export interface ProductSKU {
   batches?: MrpBatch[];
 }
 
+export interface UploadedFileEvidence {
+  id: string;
+  sha256: string;
+  original_filename: string;
+  mime_type: string;
+  byte_size: number;
+  extraction_method: string;
+  confidence: number | null;
+  uploaded_at: string;
+}
+
+export interface StockLedgerEntry {
+  store_id: string;
+  product_id: string;
+  receipt_bottles: number;
+  stock_in_bottles: number;
+  stock_out_bottles: number;
+  updated_at: string;
+}
+
 export interface IcdcLineItem {
   id: string;
   checked: boolean;
   brandNo: string;
   brandName: string;
+  matchedProductId?: string | null;
+  matchType?: string | null;
+  matchConfidence?: number | null;
   packQty: number;
   sizeMl: string;
   pt: PackType;
@@ -74,10 +98,14 @@ export interface IcdcLineItem {
   caseRate: number;
   btlRate: number;
   total: number;
+  uncertain?: boolean;
+  rawText?: string;
 }
 
 export interface IcdcSubmission {
   id: string;
+  documentId?: string;
+  sha256?: string;
   storeId: string;
   storeName: string;
   invoiceDate: string; // YYYY-MM-DD
@@ -91,8 +119,73 @@ export interface IcdcSubmission {
   addRet: number;
   tcs: number;
   invoiceValue: number;
+  otherCharges?: number;
+  extractionMethod?: string;
+  extractionConfidence?: number | null;
+  warnings?: string[];
+  corrections?: Record<string, unknown>;
+  status?: string;
+  document?: UploadedFileEvidence | null;
   items: IcdcLineItem[];
   submittedAt: string;
+}
+
+export interface IndentStageAvailability {
+  approved: 'AVAILABLE' | 'UNAVAILABLE';
+  dispatched: 'AVAILABLE' | 'UNAVAILABLE';
+  received: 'AVAILABLE' | 'UNAVAILABLE';
+}
+
+export interface IndentImportLineItem {
+  id: string;
+  lineNo: number;
+  brandNo: string;
+  brandName: string;
+  matchedProductId: string | null;
+  matchType: 'EXACT' | 'NORMALIZED' | 'FUZZY' | 'AMBIGUOUS' | 'UNKNOWN';
+  matchConfidence: number;
+  packSize: string | null;
+  packQty: number | null;
+  mrp: number | null;
+  orderedCases: number | null;
+  orderedBottles: number | null;
+  totalOrderedQty: number | null;
+  approvedCases: number | null;
+  approvedBottles: number | null;
+  dispatchedCases: number | null;
+  dispatchedBottles: number | null;
+  receivedCases: number | null;
+  receivedBottles: number | null;
+  userCorrected?: boolean;
+}
+
+export interface IndentImportRecord {
+  id: string;
+  documentId?: string;
+  sha256: string;
+  indentNo: string;
+  indentDate: string;
+  storeId: string;
+  storeName: string;
+  outletCode?: string;
+  sourceFilename: string;
+  extractionMethod: string;
+  confidence?: number | null;
+  lineCount: number;
+  totalOrderedCases: number;
+  totalOrderedBottles: number;
+  status: string;
+  warnings: string[];
+  importedAt: string;
+  document?: UploadedFileEvidence | null;
+  items: IndentImportLineItem[];
+}
+
+export interface DuplicateCheckResult {
+  isDuplicateFile: boolean;
+  duplicateFile: { id: string; original_filename: string; uploaded_at: string } | null;
+  isDuplicateRecord: boolean;
+  duplicateRecord: Record<string, unknown> | null;
 }
 
 export interface SaleClosingEntry {

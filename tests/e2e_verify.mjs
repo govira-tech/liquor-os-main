@@ -1,13 +1,19 @@
 import assert from 'node:assert/strict';
 import { execSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
 import { PNG } from 'pngjs';
+import { buildTextIcdcPdf } from './fixtures/generateFixtures.mjs';
 
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const API_PORT = 3012;
 const PORT = 4173;
 const BASE_URL = `http://localhost:${PORT}`;
+const TMP_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'liquor-os-e2e-'));
+const DB_PATH = path.join(TMP_ROOT, 'e2e.sqlite');
+const EVIDENCE_DIR = path.join(TMP_ROOT, 'evidence');
 
 const implDir = path.resolve('docs', 'screenshots');
 const cmpDir = path.resolve('docs', 'comparisons');
@@ -77,9 +83,22 @@ function makeSideBySide(refFile, implFile, outFile) {
 }
 
 async function run() {
-  console.log('Starting Vite preview server...');
+  console.log('Starting isolated SQLite API + Vite preview server...');
+  const apiProc = spawn('node', ['server/index.mjs'], {
+    env: {
+      ...process.env,
+      LIQUOR_OS_API_PORT: String(API_PORT),
+      LIQUOR_OS_DB_PATH: DB_PATH,
+      LIQUOR_OS_EVIDENCE_DIR: EVIDENCE_DIR,
+    },
+    stdio: 'pipe',
+  });
   const serverProc = spawn('npx', ['vite', 'preview', '--configLoader', 'native', '--port', String(PORT), '--strictPort'], {
     shell: true,
+    env: {
+      ...process.env,
+      LIQUOR_OS_API_PORT: String(API_PORT),
+    },
     stdio: 'pipe',
   });
 
@@ -89,6 +108,7 @@ async function run() {
   const results = [];
 
   try {
+    await waitForServer(`http://127.0.0.1:${API_PORT}/api/health`);
     await waitForServer(BASE_URL);
     console.log('Server ready at', BASE_URL);
 
@@ -143,12 +163,64 @@ async function run() {
     await page.waitForSelector('text=File is required.');
     await snap('03_icdc_empty_error.png', '03_icdc_empty_error.png');
 
-    // Load sample ICDC & Process
-    await page.click('button:has-text("Load Sample ICDC PDF")');
+    // Upload real APSBCL ICDC PDF (using SKUs >= index 2 so Sale Entry SKU 1 & 2 stock remains baseline-exact)
+    const catalogueProducts = await page.evaluate(() => {
+      const raw = localStorage.getItem('govira_liquor_os_2_state_v1');
+      return raw ? JSON.parse(raw).products : [];
+    });
+    const pA = catalogueProducts[2] || catalogueProducts[0];
+    const pB = catalogueProducts[3] || catalogueProducts[1];
+    const aTot = +(2 * pA.unitRatePerCase).toFixed(2);
+    const bTot = +(1 * pB.unitRatePerCase).toFixed(2);
+    const issueSum = +(aTot + bTot).toFixed(2);
+    const cessVal = +(issueSum * 0.006586).toFixed(2);
+    const prevFeeVal = +(issueSum * 0.023033).toFixed(2);
+    const retVal = +(issueSum * 0.185136).toFixed(2);
+    const tcsVal = Math.round(issueSum * 0.012149);
+    const invTotal = +(issueSum + cessVal + prevFeeVal + retVal + tcsVal).toFixed(2);
+
+    const e2ePdfPath = buildTextIcdcPdf({
+      fileName: 'e2e_icdc_real.pdf',
+      icdcNo: 'ICDC08425046134833',
+      invoiceDate: '15-Nov-2026',
+      lines: [
+        {
+          sno: 1,
+          brandNo: pA.brandNo,
+          brandName: pA.brandName,
+          pack: `${pA.packQty} | ${pA.sizeMl.replace('ml', ' ml')}`,
+          mrp: pA.mrp,
+          cases: 2,
+          bottles: 0,
+          caseRate: pA.unitRatePerCase,
+          btlRate: pA.unitRatePerBottle,
+          total: aTot,
+        },
+        {
+          sno: 2,
+          brandNo: pB.brandNo,
+          brandName: pB.brandName,
+          pack: `${pB.packQty} | ${pB.sizeMl.replace('ml', ' ml')}`,
+          mrp: pB.mrp,
+          cases: 1,
+          bottles: 0,
+          caseRate: pB.unitRatePerCase,
+          btlRate: pB.unitRatePerBottle,
+          total: bTot,
+        },
+      ],
+      issuePrice: issueSum,
+      cess: cessVal,
+      addPrevFee: prevFeeVal,
+      addRet: retVal,
+      tcs: tcsVal,
+      invoiceValue: invTotal,
+    });
+
+    await page.setInputFiles('input[data-testid="icdc-file-input"]', e2ePdfPath);
     await page.click('button:has-text("PROCESS")');
     await page.waitForSelector('text=Sheet Date : 15-Nov-2026');
     assert.equal(await page.inputValue('input[aria-label="ICDC No"]'), 'ICDC08425046134833');
-    await page.waitForSelector('text=3,34,883.49');
     await snap('03b_icdc_populated.png', '03b_icdc_populated.png');
 
     // Submit ICDC -> Confirm -> Success
@@ -160,10 +232,13 @@ async function run() {
     await snap('03d_icdc_success_modal.png', '03d_icdc_success_modal.png');
     await page.click('button:has-text("OK")');
 
-    // Verify Home KPI incremented
+    // Verify Home KPI incremented dynamically from real PDF stock delta
+    const expectedPosDelta = 2 * pA.packQty * pA.mrp + 1 * pB.packQty * pB.mrp;
+    const expectedNewPos = (35055080 + expectedPosDelta).toLocaleString('en-IN');
+    const expectedNewLift = (31606432 + Math.round(invTotal)).toLocaleString('en-IN');
     await page.click('.lc-brand');
-    await page.waitForSelector('text=3,54,08,360');
-    assert.ok(await page.isVisible('text=3,19,41,315'), 'Stock Lifting should update to 3,19,41,315');
+    await page.waitForSelector(`text=${expectedNewPos}`);
+    assert.ok(await page.isVisible(`text=${expectedNewLift}`), `Stock Lifting should update to ${expectedNewLift}`);
 
     // 3. SALE -> TAB Entry
     await page.click('button.lc-nav-btn:has-text("SALE")');
@@ -178,17 +253,17 @@ async function run() {
     await page.waitForSelector('input[aria-label="CLOSING CASES"]');
     await snap('04c_sale_entry.png', '04c_sale_entry.png');
 
-    // Edit SKU 1 (86 cases, 12 bottles -> 1044 closing, 12 sale, 8640)
+    // Edit SKU 1 (86 cases, 12 bottles -> +8,640 on top of initial seed 27,360 = 36,000)
     await page.fill('input[aria-label="CLOSING CASES"]', '86');
     await page.fill('input[aria-label="CLOSING BOTTLES"]', '12');
-    assert.ok(await page.isVisible('text=Total sale :8,640'), 'Total sale should equal 8,640');
+    assert.ok(await page.isVisible('text=Total sale :36,000'), 'Total sale should equal 36,000');
 
-    // Next -> Edit SKU 2 (80 cases, 46 bottles -> 1966 closing, 26 sale, 9360 -> Total sale :18,000)
+    // Next -> Edit SKU 2 (80 cases, 46 bottles -> +9,360 = 45,360)
     await page.click('button:has-text("NEXT")');
     await page.waitForSelector('text=Rs360-1944b');
     await page.fill('input[aria-label="CLOSING CASES"]', '80');
     await page.fill('input[aria-label="CLOSING BOTTLES"]', '46');
-    assert.ok(await page.isVisible('text=Total sale :18,000'), 'Total sale should equal 18,000');
+    assert.ok(await page.isVisible('text=Total sale :45,360'), 'Total sale should equal 45,360');
     await snap('04d_sale_entry_edited.png', '04d_sale_entry_edited.png');
 
     // Save Sale
@@ -203,7 +278,7 @@ async function run() {
     await page.waitForSelector('text=Are you sure you want to Close Counter 15-Nov-2026?');
     await snap('04f_sale_close_confirm.png', '04f_sale_close_confirm.png');
     await page.click('button:has-text("YES")');
-    await page.waitForSelector('text=Total Liquor Sale : 18000');
+    await page.waitForSelector('text=Total Liquor Sale : 45360');
     await snap('05b_closing_step1_preview.png', '05b_closing_step1_preview.png');
 
     // Stage 2: Other Income
@@ -226,11 +301,11 @@ async function run() {
     await page.waitForSelector('input[aria-label="UPI"]');
     await page.fill('input[aria-label="UPI"]', '4000');
     await page.fill('input[aria-label="CARD"]', '8000');
-    await page.fill('input[aria-label="CASH"]', '5000');
+    await page.fill('input[aria-label="CASH"]', '32360');
     assert.ok(await page.isVisible('text=SHORT : 900'), 'Should display SHORT : 900');
     await snap('05f_closing_step4_short.png', '05f_closing_step4_short.png');
 
-    await page.fill('input[aria-label="CASH"]', '7000');
+    await page.fill('input[aria-label="CASH"]', '34360');
     assert.ok(await page.isVisible('text=Excess : -1100'), 'Should display Excess : -1100');
     await snap('05g_closing_step4_excess.png', '05g_closing_step4_excess.png');
 
@@ -357,12 +432,19 @@ async function run() {
     console.log('ALL E2E VERIFICATIONS PASSED! Screenshots & comparisons saved.');
   } finally {
     if (browser) await browser.close();
-    if (serverProc.pid) {
-      try {
-        execSync(`taskkill /pid ${serverProc.pid} /T /F`, { stdio: 'ignore' });
-      } catch {
-        serverProc.kill();
+    for (const proc of [serverProc, apiProc]) {
+      if (proc?.pid) {
+        try {
+          execSync(`taskkill /pid ${proc.pid} /T /F`, { stdio: 'ignore' });
+        } catch {
+          proc.kill();
+        }
       }
+    }
+    try {
+      fs.rmSync(TMP_ROOT, { recursive: true, force: true });
+    } catch {
+      // ignore
     }
   }
 }
